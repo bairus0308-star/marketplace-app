@@ -34,10 +34,10 @@
     <tbody id="local"></tbody>
   </table>
 
-  <h2>External supplier products <span class="badge external">EXTERNAL</span></h2>
-  <div class="warn" id="warn">Supplier temporarily unavailable. Local products still work.</div>
+  <h2>Partner customers <span class="badge external">EXTERNAL</span></h2>
+  <div class="warn" id="warn">Partner API temporarily unavailable. Local products still work.</div>
   <table>
-    <thead><tr><th>Name</th><th>Description</th><th>Price</th><th>Stock</th><th>Source</th></tr></thead>
+    <thead><tr><th>ID</th><th>First Name</th><th>Last Name</th><th>Source</th></tr></thead>
     <tbody id="external"></tbody>
   </table>
 
@@ -61,11 +61,12 @@ async function loadExternal() {
   const res = await fetch("/api/external-products");
   const data = await res.json();
   document.getElementById("warn").style.display = data.available ? "none" : "block";
-  document.getElementById("external").innerHTML = data.products.map(p => `
+  document.getElementById("external").innerHTML = data.products.map(c => `
     <tr>
-      <td>${esc(p.name)}</td><td>${esc(p.description || "")}</td>
-      <td>${p.price} ${p.currency || ""}</td><td>${p.stock ?? ""}</td>
-      <td><span class="badge external">Supplier</span></td>
+      <td>${esc(c.id)}</td>
+      <td>${esc(c.firstName)}</td>
+      <td>${esc(c.lastName)}</td>
+      <td><span class="badge external">Partner (73171)</span></td>
     </tr>`).join("");
 }
 
