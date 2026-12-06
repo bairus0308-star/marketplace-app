@@ -109,8 +109,10 @@ Open http://127.0.0.1:5000. Without `DATABASE_URL`, a local SQLite database is u
 | `PARTNER_API_URL` | Base URL of the partner application. |
 
 ## Screenshots
-1. Local and external products shown together: TODO
-2. Partner API unavailable (warning, local still works): TODO
-3. Deployed app: TODO
 
-Put images in a `screenshots/` folder and link them like `![Both](screenshots/both.png)`.
+### Partner API unavailable (local products still work)
+![Partner API down](screenshots/partner-down.png)
+
+### Local and external products together
+TODO: add after the partner's API is connected.
+<!-- ![Local and external](screenshots/both.png) -->
