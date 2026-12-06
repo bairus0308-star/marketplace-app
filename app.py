@@ -11,11 +11,15 @@ if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql+psycopg2://", 1)
 elif db_url.startswith("postgresql://"):
     db_url = db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
+
 app.config["SQLALCHEMY_DATABASE_URI"] = db_url
 db = SQLAlchemy(app)
 
-# Partner's base URL. Set as an environment variable when deployed.
-PARTNER_API_URL = os.environ.get("PARTNER_API_URL", "http://127.0.0.1:5001")
+# Partner's base URL and endpoint path. Set as environment variables when deployed.
+PARTNER_API_URL = os.environ.get("PARTNER_API_URL", "http://127.0.0.1:5001").rstrip("/")
+PARTNER_API_PATH = os.environ.get("PARTNER_API_PATH", "/api/customers")
+if not PARTNER_API_PATH.startswith("/"):
+    PARTNER_API_PATH = "/" + PARTNER_API_PATH
 
 
 class Product(db.Model):
@@ -108,7 +112,7 @@ def delete_product(pid):
 def external_products():
     """Our backend calls the partner's REST API. The browser calls this route."""
     try:
-        r = requests.get(f"{PARTNER_API_URL}/api/products", timeout=8)
+        r = requests.get(f"{PARTNER_API_URL}{PARTNER_API_PATH}", timeout=8)
         r.raise_for_status()
         return jsonify({"available": True, "products": r.json()})
     except Exception as e:
